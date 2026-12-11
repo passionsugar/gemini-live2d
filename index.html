@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini娘（原皮猫猫 / 哈基米）— WebGL2 实时 Live2D</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body data-bg="aurora">
+  <div class="app-shell">
+    <!-- Left / Main Live2D Interactive Stage -->
+    <main class="stage-area" id="stageArea">
+      <div class="aurora-backdrop" aria-hidden="true">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="aurora-blob blob-3"></div>
+        <div class="star-dust"></div>
+      </div>
+
+      <!-- Top Floating Header Pill -->
+      <header class="stage-hud-top">
+        <div class="brand-pill">
+          <span class="star-icon">✦</span>
+          <div class="brand-text">
+            <strong id="brandTitle">Gemini娘 · 原皮猫猫</strong>
+            <span id="brandSub">简体中文社区拟人形象 · WebGL2 Live2D</span>
+          </div>
+          <span class="fps-badge" id="fpsBadge">60 FPS</span>
+        </div>
+
+        <div class="stage-toolbar">
+          <div class="segmented" role="group" aria-label="模型形态切换">
+            <button class="seg-btn active" data-model="standard">原比例</button>
+            <button class="seg-btn" data-model="chibi">Q版小猫</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="镜头景别">
+            <button class="seg-btn" data-cam="face">特写</button>
+            <button class="seg-btn active" data-cam="bust">半身</button>
+            <button class="seg-btn" data-cam="full">全身</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="背景切换">
+            <button class="seg-btn active" data-bg-btn="aurora">星夜</button>
+            <button class="seg-btn" data-bg-btn="light">白棚</button>
+            <button class="seg-btn" data-bg-btn="chroma">绿幕</button>
+            <button class="seg-btn" data-bg-btn="checker">透明</button>
+          </div>
+
+          <button class="icon-btn" id="btnTogglePanel" title="收起/展开控制台 (H)">面板</button>
+        </div>
+      </header>
+
+      <!-- Live2D WebGL2 Canvas -->
+      <canvas id="live2dCanvas"></canvas>
+
+      <!-- Click/Pet Particle FX Layer -->
+      <div class="click-fx-layer" id="clickFxLayer"></div>
+
+      <!-- Interactive Dialogue Speech Bubble -->
+      <div class="speech-bubble" id="speechBubble" aria-live="polite">
+        <span class="bubble-tag">Gemini娘</span>
+        <p id="speechText">哈基米上线！今天也要极其高效地陪你写代码喵w</p>
+      </div>
+
+      <!-- Bottom Interaction Hint -->
+      <footer class="stage-hud-bottom">
+        <div class="hint-pill">
+          <span>🖱️ 移动鼠标追踪视线</span>
+          <span>•</span>
+          <span>🐾 点击 <b>头顶 / 猫耳 / 呆毛 / 星芒发卡 / 脸蛋 / 猫尾</b> 触发互动</span>
+          <span>•</span>
+          <span>🔍 滚轮缩放</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Right Live2D Control Studio Sidebar -->
+    <aside class="control-panel" id="controlPanel">
+      <div class="panel-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="studio">表情与互动</button>
+        <button class="tab-btn" data-tab="params">Cubism 参数</button>
+        <button class="tab-btn" data-tab="layers">图层与设定</button>
+      </div>
+
+      <!-- TAB 1: Expressions, Voice/Lip-sync, Quick Actions -->
+      <section class="tab-content active" id="tab-studio">
+        <div class="section-block">
+          <div class="section-head">
+            <h3>表情差分 (Expressions)</h3>
+            <span class="section-sub">6 组社区经典神态</span>
+          </div>
+          <div class="expr-grid" id="exprGrid"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <h3>互动与口型同步 (Lip-Sync)</h3>
+          </div>
+          <div class="action-row">
+            <button class="action-btn primary" id="btnDemoSpeak">
+              <span>💬</span> 模拟台词口型
+            </button>
+            <button class="action-btn" id="btnMicSync">
+              <span>🎤</span> 麦克风口型
+            </button>
+          </div>
+          <div class="mic-meter" id="micMeter" hidden>
+            <div class="mic-bar" id="micBar"></div>
+          </div>
+          <div class="quick-touch-row">
+            <button class="chip-btn" data-touch="head_pat">🐾 摸头</button>
+            <button class="chip-btn" data-touch="cat_ears">🐱 揉猫耳</button>
+            <button class="chip-btn" data-touch="ahoge">⚡ 扯呆毛</button>
+            <button class="chip-btn" data-touch="star_hairpin">✦ 星芒充能</button>
+            <button class="chip-btn" data-touch="tail">💜 抓尾巴</button>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <h3>实时引擎开关</h3>
+          </div>
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <span>鼠标视线 & 2.5D 转头追踪</span>
+              <input type="checkbox" id="chkTracking" checked />
+            </label>
+            <label class="toggle-item">
+              <span>自然随机眨眼 (Auto Blink)</span>
+              <input type="checkbox" id="chkBlink" checked />
+            </label>
+            <label class="toggle-item">
+              <span>呼吸起伏 & 飘带待机</span>
+              <input type="checkbox" id="chkBreath" checked />
+            </label>
+            <label class="toggle-item">
+              <span>漂浮四角星芒粒子</span>
+              <input type="checkbox" id="chkStars" />
+            </label>
+            <label class="toggle-item highlight-toggle">
+              <span>透视 ArtMesh 网格线框 (Wireframe)</span>
+              <input type="checkbox" id="chkWireframe" />
+            </label>
+          </div>
+
+          <div class="slider-row compact">
+            <div class="slider-label">
+              <span>物理摆动弹性 (Physics)</span>
+              <output id="valPhysics">85%</output>
+            </div>
+            <input type="range" id="rngPhysics" min="0" max="1.6" step="0.05" value="0.85" />
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <h3>导出与源文件</h3>
+          </div>
+          <div class="action-row">
+            <button class="action-btn" id="btnSnapshot">📸 导出透明 PNG</button>
+            <a class="action-btn" id="btnDownloadPsd" href="./assets/psd/gemini_tan_live2d.psd" download="gemini_tan_live2d.psd">
+              📦 下载分层 PSD
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Live2D Cubism Parameter Debugger -->
+      <section class="tab-content" id="tab-params">
+        <div class="section-head">
+          <h3>Cubism 实时参数调台</h3>
+          <button class="mini-reset" id="btnResetParams">重置全部</button>
+        </div>
+        <p class="panel-note">拖动任意滑块可直接接管该参数，实时观察 2.5D 透视形变、模板遮罩眼球追踪与弹簧物理惯性。</p>
+        <div class="param-sliders" id="paramSliders"></div>
+      </section>
+
+      <!-- TAB 3: Layer Inspector & Community Reference -->
+      <section class="tab-content" id="tab-layers">
+        <div class="section-block">
+          <div class="section-head">
+            <h3>拆分图层检查 (Parts)</h3>
+            <button class="mini-reset" id="btnShowAllParts">全部显示</button>
+          </div>
+          <div class="layer-list" id="layerList"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <h3>简体中文社区原设参考</h3>
+          </div>
+          <div class="ref-card">
+            <div class="ref-thumbs">
+              <img src="./reference/community_portrait.png" alt="社区 Gemini娘 官方档案立绘" />
+              <img src="./reference/community_chibi_3view.png" alt="社区 Gemini娘 Q版三视图" />
+            </div>
+            <p class="ref-desc">
+              收录简体中文 AI 拟人社区（<b>蓝色大肥鱼开放档案</b> &amp; <b>萌娘百科「Gemini娘」</b>）经典<b>「原皮猫猫」</b>与<b>「Q 版三视图」</b>双形态，顶部可一键切换：蓝紫渐层长卷发、呆毛与双丸子猫耳、四角星芒发卡、左玫红右金珀异色猫瞳与渐层猫尾。
+            </p>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

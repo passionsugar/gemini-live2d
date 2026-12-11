@@ -1,0 +1,72 @@
+{
+  "Version": 3,
+  "Meta": {
+    "PhysicsSettingCount": 7,
+    "Description": "Gemini-tan (原皮猫猫) Multi-Chain Spring-Pendulum Physics"
+  },
+  "Chains": {
+    "hair_back": {
+      "stiffness": 18.0,
+      "damping": 3.4,
+      "mass": 1.35,
+      "gravity": 1.0,
+      "maxAngle": 18.0
+    },
+    "hair_side_L": {
+      "stiffness": 24.0,
+      "damping": 3.8,
+      "mass": 1.0,
+      "gravity": 1.0,
+      "maxAngle": 22.0
+    },
+    "hair_side_R": {
+      "stiffness": 24.0,
+      "damping": 3.8,
+      "mass": 1.0,
+      "gravity": 1.0,
+      "maxAngle": 22.0
+    },
+    "hair_bangs": {
+      "stiffness": 36.0,
+      "damping": 4.8,
+      "mass": 0.75,
+      "gravity": 1.0,
+      "maxAngle": 12.0
+    },
+    "ahoge": {
+      "stiffness": 42.0,
+      "damping": 2.6,
+      "mass": 0.55,
+      "gravity": 0.6,
+      "maxAngle": 34.0
+    },
+    "cat_ears": {
+      "stiffness": 34.0,
+      "damping": 4.2,
+      "mass": 0.65,
+      "gravity": 0.4,
+      "maxAngle": 26.0
+    },
+    "tail": {
+      "stiffness": 14.0,
+      "damping": 2.8,
+      "mass": 1.2,
+      "gravity": 0.5,
+      "maxAngle": 28.0
+    },
+    "ribbons": {
+      "stiffness": 16.0,
+      "damping": 3.1,
+      "mass": 0.9,
+      "gravity": 1.0,
+      "maxAngle": 24.0
+    },
+    "eye_highlight": {
+      "stiffness": 55.0,
+      "damping": 5.5,
+      "mass": 0.4,
+      "gravity": 0.2,
+      "maxAngle": 6.0
+    }
+  }
+}

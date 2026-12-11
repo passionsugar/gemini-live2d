@@ -1,0 +1,1094 @@
+{
+  "id": "chibi",
+  "name": "Gemini娘 · Q版猫猫 (Chibi)",
+  "subtitle": "简体中文社区 Q 版三视图原画 · WebGL2 Live2D",
+  "source": "简体中文社区 AI 娘二创形象（蓝色大肥鱼开放档案「Gemini 娘三视图角色设定」）",
+  "psdFile": "./assets/psd/gemini_tan_chibi_live2d.psd",
+  "canvas": {
+    "width": 640,
+    "height": 960
+  },
+  "rigMetrics": {
+    "faceHalfWidth": 108.0,
+    "eyeTrackX": 7.5,
+    "eyeTrackY": 5.0,
+    "tailDir": 1,
+    "tailSpan": 135.0,
+    "bodyUpperStart": 710.0,
+    "bodyUpperSpan": 290.0,
+    "chestCenterY": 500.0,
+    "hairBackTopY": 310.0,
+    "hairBackSpan": 390.0,
+    "headRadiusY": 115.0
+  },
+  "cameraPresets": {
+    "face": {
+      "zoom": 1.62,
+      "offsetX": 0,
+      "offsetY": -162
+    },
+    "bust": {
+      "zoom": 1.12,
+      "offsetX": 0,
+      "offsetY": -62
+    },
+    "full": {
+      "zoom": 0.9,
+      "offsetX": 0,
+      "offsetY": -14
+    }
+  },
+  "pivots": {
+    "body": [
+      314,
+      610
+    ],
+    "neck": [
+      314,
+      420
+    ],
+    "head": [
+      314,
+      336
+    ],
+    "eye_L": [
+      259,
+      351
+    ],
+    "eye_R": [
+      377,
+      348
+    ],
+    "mouth": [
+      314,
+      391
+    ],
+    "ear_L": [
+      224,
+      190
+    ],
+    "ear_R": [
+      414,
+      186
+    ],
+    "ahoge": [
+      306,
+      150
+    ],
+    "tail": [
+      410,
+      735
+    ],
+    "star_hairpin": [
+      444,
+      244
+    ]
+  },
+  "hitZones": {
+    "ahoge": {
+      "x": 312,
+      "y": 104,
+      "r": 54
+    },
+    "star_hairpin": {
+      "x": 444,
+      "y": 244,
+      "r": 46
+    },
+    "ear_L": {
+      "x": 204,
+      "y": 168,
+      "r": 58
+    },
+    "ear_R": {
+      "x": 430,
+      "y": 162,
+      "r": 58
+    },
+    "head_pat": {
+      "x0": 245,
+      "x1": 388,
+      "y0": 152,
+      "y1": 258
+    },
+    "face": {
+      "x": 314,
+      "y": 350,
+      "r": 96
+    },
+    "tail": {
+      "x0": 385,
+      "x1": 510,
+      "y0": 710,
+      "y1": 870
+    },
+    "body": {
+      "x0": 215,
+      "x1": 420,
+      "y0": 425,
+      "y1": 740
+    }
+  },
+  "parts": {
+    "hair_back": {
+      "file": "assets/chibi/parts/hair_back.png",
+      "rect": [
+        42,
+        58,
+        556,
+        660
+      ],
+      "texSize": [
+        556,
+        660
+      ],
+      "z": 10,
+      "parent": "head_back",
+      "pivot": [
+        314,
+        320
+      ],
+      "mesh": [
+        18,
+        20
+      ],
+      "type": "hair_back"
+    },
+    "tail": {
+      "file": "assets/chibi/parts/tail.png",
+      "rect": [
+        386,
+        694,
+        110,
+        173
+      ],
+      "texSize": [
+        110,
+        173
+      ],
+      "z": 15,
+      "parent": "body",
+      "pivot": [
+        410,
+        735
+      ],
+      "mesh": [
+        12,
+        14
+      ],
+      "type": "tail"
+    },
+    "ribbon_L": {
+      "file": "assets/chibi/parts/ribbon_L.png",
+      "rect": [
+        105,
+        610,
+        115,
+        226
+      ],
+      "texSize": [
+        115,
+        226
+      ],
+      "z": 20,
+      "parent": "body",
+      "pivot": [
+        194,
+        622
+      ],
+      "mesh": [
+        8,
+        16
+      ],
+      "type": "ribbon_L"
+    },
+    "ribbon_R": {
+      "file": "assets/chibi/parts/ribbon_R.png",
+      "rect": [
+        413,
+        611,
+        126,
+        224
+      ],
+      "texSize": [
+        126,
+        224
+      ],
+      "z": 21,
+      "parent": "body",
+      "pivot": [
+        438,
+        622
+      ],
+      "mesh": [
+        8,
+        16
+      ],
+      "type": "ribbon_R"
+    },
+    "body_torso": {
+      "file": "assets/chibi/parts/body_torso.png",
+      "rect": [
+        161,
+        392,
+        313,
+        517
+      ],
+      "texSize": [
+        313,
+        517
+      ],
+      "z": 30,
+      "parent": "body",
+      "pivot": [
+        314,
+        610
+      ],
+      "mesh": [
+        12,
+        20
+      ],
+      "type": "body"
+    },
+    "arm_L": {
+      "file": "assets/chibi/parts/arm_L.png",
+      "rect": [
+        117,
+        450,
+        157,
+        182
+      ],
+      "texSize": [
+        157,
+        182
+      ],
+      "z": 35,
+      "parent": "body",
+      "pivot": [
+        248,
+        474
+      ],
+      "mesh": [
+        10,
+        14
+      ],
+      "type": "arm_L"
+    },
+    "arm_R": {
+      "file": "assets/chibi/parts/arm_R.png",
+      "rect": [
+        357,
+        449,
+        159,
+        183
+      ],
+      "texSize": [
+        159,
+        183
+      ],
+      "z": 36,
+      "parent": "body",
+      "pivot": [
+        382,
+        474
+      ],
+      "mesh": [
+        10,
+        14
+      ],
+      "type": "arm_R"
+    },
+    "bun_L": {
+      "file": "assets/chibi/parts/bun_L.png",
+      "rect": [
+        100,
+        184,
+        103,
+        139
+      ],
+      "texSize": [
+        103,
+        139
+      ],
+      "z": 40,
+      "parent": "head",
+      "pivot": [
+        182,
+        248
+      ],
+      "mesh": [
+        6,
+        6
+      ],
+      "type": "bun_L"
+    },
+    "bun_R": {
+      "file": "assets/chibi/parts/bun_R.png",
+      "rect": [
+        440,
+        178,
+        97,
+        143
+      ],
+      "texSize": [
+        97,
+        143
+      ],
+      "z": 41,
+      "parent": "head",
+      "pivot": [
+        456,
+        242
+      ],
+      "mesh": [
+        6,
+        6
+      ],
+      "type": "bun_R"
+    },
+    "ear_L": {
+      "file": "assets/chibi/parts/ear_L.png",
+      "rect": [
+        151,
+        105,
+        130,
+        150
+      ],
+      "texSize": [
+        130,
+        150
+      ],
+      "z": 44,
+      "parent": "head",
+      "pivot": [
+        224,
+        190
+      ],
+      "mesh": [
+        8,
+        10
+      ],
+      "type": "ear_L"
+    },
+    "ear_R": {
+      "file": "assets/chibi/parts/ear_R.png",
+      "rect": [
+        354,
+        97,
+        139,
+        144
+      ],
+      "texSize": [
+        139,
+        144
+      ],
+      "z": 45,
+      "parent": "head",
+      "pivot": [
+        414,
+        186
+      ],
+      "mesh": [
+        8,
+        10
+      ],
+      "type": "ear_R"
+    },
+    "head_face": {
+      "file": "assets/chibi/parts/head_face.png",
+      "rect": [
+        199,
+        145,
+        233,
+        287
+      ],
+      "texSize": [
+        233,
+        287
+      ],
+      "z": 50,
+      "parent": "head",
+      "pivot": [
+        314,
+        336
+      ],
+      "mesh": [
+        14,
+        14
+      ],
+      "type": "head_face"
+    },
+    "hair_side_L": {
+      "file": "assets/chibi/parts/hair_side_L.png",
+      "rect": [
+        165,
+        241,
+        101,
+        259
+      ],
+      "texSize": [
+        101,
+        259
+      ],
+      "z": 75,
+      "parent": "head",
+      "pivot": [
+        212,
+        286
+      ],
+      "mesh": [
+        8,
+        16
+      ],
+      "type": "hair_side_L"
+    },
+    "hair_side_R": {
+      "file": "assets/chibi/parts/hair_side_R.png",
+      "rect": [
+        367,
+        252,
+        101,
+        247
+      ],
+      "texSize": [
+        101,
+        247
+      ],
+      "z": 76,
+      "parent": "head",
+      "pivot": [
+        420,
+        286
+      ],
+      "mesh": [
+        8,
+        16
+      ],
+      "type": "hair_side_R"
+    },
+    "hair_bangs": {
+      "file": "assets/chibi/parts/hair_bangs.png",
+      "rect": [
+        189,
+        139,
+        252,
+        221
+      ],
+      "texSize": [
+        252,
+        221
+      ],
+      "z": 80,
+      "parent": "head",
+      "pivot": [
+        314,
+        185
+      ],
+      "mesh": [
+        14,
+        12
+      ],
+      "type": "hair_bangs"
+    },
+    "star_hairpin": {
+      "file": "assets/chibi/parts/star_hairpin.png",
+      "rect": [
+        393,
+        187,
+        103,
+        119
+      ],
+      "texSize": [
+        103,
+        119
+      ],
+      "z": 90,
+      "parent": "head",
+      "pivot": [
+        444,
+        244
+      ],
+      "mesh": [
+        6,
+        8
+      ],
+      "type": "star_hairpin"
+    },
+    "ahoge": {
+      "file": "assets/chibi/parts/ahoge.png",
+      "rect": [
+        256,
+        58,
+        108,
+        106
+      ],
+      "texSize": [
+        108,
+        106
+      ],
+      "z": 95,
+      "parent": "head",
+      "pivot": [
+        306,
+        150
+      ],
+      "mesh": [
+        6,
+        10
+      ],
+      "type": "ahoge"
+    },
+    "eye_L_sclera": {
+      "file": "assets/chibi/parts/eye_L_sclera.png",
+      "rect": [
+        207,
+        312,
+        104,
+        78
+      ],
+      "texSize": [
+        208,
+        156
+      ],
+      "z": 58,
+      "parent": "head",
+      "pivot": [
+        259,
+        351
+      ],
+      "mesh": [
+        8,
+        6
+      ],
+      "type": "eye_L_sclera"
+    },
+    "eye_L_iris": {
+      "file": "assets/chibi/parts/eye_L_iris.png",
+      "rect": [
+        234,
+        319,
+        64,
+        70
+      ],
+      "texSize": [
+        128,
+        140
+      ],
+      "z": 60,
+      "parent": "head",
+      "pivot": [
+        266,
+        354
+      ],
+      "mesh": [
+        6,
+        6
+      ],
+      "type": "eye_L_iris"
+    },
+    "eye_L_highlight": {
+      "file": "assets/chibi/parts/eye_L_highlight.png",
+      "rect": [
+        234,
+        319,
+        64,
+        70
+      ],
+      "texSize": [
+        128,
+        140
+      ],
+      "z": 61,
+      "parent": "head",
+      "pivot": [
+        266,
+        354
+      ],
+      "mesh": [
+        4,
+        4
+      ],
+      "type": "eye_L_highlight"
+    },
+    "eye_L_star": {
+      "file": "assets/chibi/parts/eye_L_star.png",
+      "rect": [
+        234,
+        319,
+        64,
+        70
+      ],
+      "texSize": [
+        128,
+        140
+      ],
+      "z": 62,
+      "parent": "head",
+      "pivot": [
+        266,
+        354
+      ],
+      "mesh": [
+        4,
+        4
+      ],
+      "type": "eye_L_star"
+    },
+    "eye_L_lash_open": {
+      "file": "assets/chibi/parts/eye_L_lash_open.png",
+      "rect": [
+        207,
+        312,
+        104,
+        78
+      ],
+      "texSize": [
+        208,
+        156
+      ],
+      "z": 65,
+      "parent": "head",
+      "pivot": [
+        259,
+        351
+      ],
+      "mesh": [
+        8,
+        6
+      ],
+      "type": "eye_L_lash"
+    },
+    "eye_L_lash_closed": {
+      "file": "assets/chibi/parts/eye_L_lash_closed.png",
+      "rect": [
+        207,
+        312,
+        104,
+        78
+      ],
+      "texSize": [
+        208,
+        156
+      ],
+      "z": 65,
+      "parent": "head",
+      "pivot": [
+        259,
+        351
+      ],
+      "mesh": [
+        8,
+        6
+      ],
+      "type": "eye_L_lash"
+    },
+    "eye_L_lash_smile": {
+      "file": "assets/chibi/parts/eye_L_lash_smile.png",
+      "rect": [
+        207,
+        312,
+        104,
+        78
+      ],
+      "texSize": [
+        208,
+        156
+      ],
+      "z": 65,
+      "parent": "head",
+      "pivot": [
+        259,
+        351
+      ],
+      "mesh": [
+        8,
+        6
+      ],
+      "type": "eye_L_lash"
+    },
+    "brow_L": {
+      "file": "assets/chibi/parts/brow_L.png",
+      "rect": [
+        231,
+        274,
+        62,
+        26
+      ],
+      "texSize": [
+        124,
+        52
+      ],
+      "z": 85,
+      "parent": "head",
+      "pivot": [
+        262,
+        287
+      ],
+      "mesh": [
+        6,
+        4
+      ],
+      "type": "brow_L"
+    },
+    "eye_R_sclera": {
+      "file": "assets/chibi/parts/eye_R_sclera.png",
+      "rect": [
+        325,
+        309,
+        104,
+        78
+      ],
+      "texSize": [
+        208,
+        156
+      ],
+      "z": 58,
+      "parent": "head",
+      "pivot": [
+        377,
+        348
+      ],
+      "mesh": [
+        8,
+        6
+      ],
+      "type": "eye_R_sclera"
+    },
+    "eye_R_iris": {
+      "file": "assets/chibi/parts/eye_R_iris.png",
+      "rect": [
+        339,
+        315,
+        64,
+        70
+      ],
+      "texSize": [
+        128,
+        140
+      ],
+      "z": 60,
+      "parent": "head",
+      "pivot": [
+        371,
+        350
+      ],
+      "mesh": [
+        6,
+        6
+      ],
+      "type": "eye_R_iris"
+    },
+    "eye_R_highlight": {
+      "file": "assets/chibi/parts/eye_R_highlight.png",
+      "rect": [
+        339,
+        315,
+        64,
+        70
+      ],
+      "texSize": [
+        128,
+        140
+      ],
+      "z": 61,
+      "parent": "head",
+      "pivot": [
+        371,
+        350
+      ],
+      "mesh": [
+        4,
+        4
+      ],
+      "type": "eye_R_highlight"
+    },
+    "eye_R_star": {
+      "file": "assets/chibi/parts/eye_R_star.png",
+      "rect": [
+        339,
+        315,
+        64,
+        70
+      ],
+      "texSize": [
+        128,
+        140
+      ],
+      "z": 62,
+      "parent": "head",
+      "pivot": [
+        371,
+        350
+      ],
+      "mesh": [
+        4,
+        4
+      ],
+      "type": "eye_R_star"
+    },
+    "eye_R_lash_open": {
+      "file": "assets/chibi/parts/eye_R_lash_open.png",
+      "rect": [
+        325,
+        309,
+        104,
+        78
+      ],
+      "texSize": [
+        208,
+        156
+      ],
+      "z": 65,
+      "parent": "head",
+      "pivot": [
+        377,
+        348
+      ],
+      "mesh": [
+        8,
+        6
+      ],
+      "type": "eye_R_lash"
+    },
+    "eye_R_lash_closed": {
+      "file": "assets/chibi/parts/eye_R_lash_closed.png",
+      "rect": [
+        325,
+        309,
+        104,
+        78
+      ],
+      "texSize": [
+        208,
+        156
+      ],
+      "z": 65,
+      "parent": "head",
+      "pivot": [
+        377,
+        348
+      ],
+      "mesh": [
+        8,
+        6
+      ],
+      "type": "eye_R_lash"
+    },
+    "eye_R_lash_smile": {
+      "file": "assets/chibi/parts/eye_R_lash_smile.png",
+      "rect": [
+        325,
+        309,
+        104,
+        78
+      ],
+      "texSize": [
+        208,
+        156
+      ],
+      "z": 65,
+      "parent": "head",
+      "pivot": [
+        377,
+        348
+      ],
+      "mesh": [
+        8,
+        6
+      ],
+      "type": "eye_R_lash"
+    },
+    "brow_R": {
+      "file": "assets/chibi/parts/brow_R.png",
+      "rect": [
+        331,
+        271,
+        62,
+        26
+      ],
+      "texSize": [
+        124,
+        52
+      ],
+      "z": 85,
+      "parent": "head",
+      "pivot": [
+        362,
+        284
+      ],
+      "mesh": [
+        6,
+        4
+      ],
+      "type": "brow_R"
+    },
+    "mouth_cat": {
+      "file": "assets/chibi/parts/mouth_cat.png",
+      "rect": [
+        287,
+        370,
+        54,
+        42
+      ],
+      "texSize": [
+        108,
+        84
+      ],
+      "z": 68,
+      "parent": "head",
+      "pivot": [
+        314,
+        391
+      ],
+      "mesh": [
+        6,
+        6
+      ],
+      "type": "mouth"
+    },
+    "mouth_open": {
+      "file": "assets/chibi/parts/mouth_open.png",
+      "rect": [
+        287,
+        370,
+        54,
+        42
+      ],
+      "texSize": [
+        108,
+        84
+      ],
+      "z": 68,
+      "parent": "head",
+      "pivot": [
+        314,
+        391
+      ],
+      "mesh": [
+        6,
+        6
+      ],
+      "type": "mouth"
+    },
+    "mouth_hiss": {
+      "file": "assets/chibi/parts/mouth_hiss.png",
+      "rect": [
+        287,
+        370,
+        54,
+        42
+      ],
+      "texSize": [
+        108,
+        84
+      ],
+      "z": 68,
+      "parent": "head",
+      "pivot": [
+        314,
+        391
+      ],
+      "mesh": [
+        6,
+        6
+      ],
+      "type": "mouth"
+    },
+    "mouth_surprised": {
+      "file": "assets/chibi/parts/mouth_surprised.png",
+      "rect": [
+        287,
+        370,
+        54,
+        42
+      ],
+      "texSize": [
+        108,
+        84
+      ],
+      "z": 68,
+      "parent": "head",
+      "pivot": [
+        314,
+        391
+      ],
+      "mesh": [
+        6,
+        6
+      ],
+      "type": "mouth"
+    },
+    "mouth_shy": {
+      "file": "assets/chibi/parts/mouth_shy.png",
+      "rect": [
+        287,
+        370,
+        54,
+        42
+      ],
+      "texSize": [
+        108,
+        84
+      ],
+      "z": 68,
+      "parent": "head",
+      "pivot": [
+        314,
+        391
+      ],
+      "mesh": [
+        6,
+        6
+      ],
+      "type": "mouth"
+    },
+    "cheek_blush": {
+      "file": "assets/chibi/parts/cheek_blush.png",
+      "rect": [
+        220,
+        366,
+        188,
+        48
+      ],
+      "texSize": [
+        376,
+        96
+      ],
+      "z": 55,
+      "parent": "head",
+      "pivot": [
+        314,
+        386
+      ],
+      "mesh": [
+        6,
+        4
+      ],
+      "type": "blush"
+    },
+    "fx_gemini_star": {
+      "file": "assets/chibi/parts/fx_gemini_star.png",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "texSize": [
+        192,
+        192
+      ],
+      "z": 98,
+      "parent": "world",
+      "pivot": [
+        314,
+        320
+      ],
+      "mesh": [
+        4,
+        4
+      ],
+      "type": "fx_star"
+    }
+  }
+}
